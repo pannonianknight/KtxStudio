@@ -39,7 +39,7 @@ actor KtxPackService {
 
         switch config.format {
         case .etc1s:
-            args += ["--encode", "etc1s", "--clevel", "2", "--qlevel", "\(config.etc1sQuality)"]
+            args += ["--encode", "etc1s", "--clevel", "2", "--qlevel", "\(config.etc1sQuality.rawValue)"]
         case .uastc:
             args += ["--encode", "uastc"]
         case .uncompressed:

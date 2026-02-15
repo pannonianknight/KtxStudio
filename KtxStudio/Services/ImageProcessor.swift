@@ -185,7 +185,12 @@ actor ImageProcessor {
     }
 
     private func runMagick(_ args: [String]) async throws {
-        let result = try await ProcessRunner.run(executable: magickPath, arguments: args)
+        let magickEnv: [String: String] = [
+            "MAGICK_HOME":           "/opt/homebrew",
+            "MAGICK_CONFIGURE_PATH": "/opt/homebrew/etc/ImageMagick-7",
+            "DYLD_LIBRARY_PATH":     "/opt/homebrew/lib"
+        ]
+        let result = try await ProcessRunner.run(executable: magickPath, arguments: args, extraEnv: magickEnv)
         if result.exitCode != 0 {
             throw ImageProcessorError.processFailed(result.stderr)
         }

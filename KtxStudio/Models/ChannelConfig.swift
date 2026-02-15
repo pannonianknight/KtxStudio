@@ -11,6 +11,23 @@ enum RGBAChannel: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+enum ETC1SQuality: Int, CaseIterable, Identifiable {
+    case low    = 64
+    case medium = 128
+    case high   = 192
+    case ultra  = 255
+
+    var id: Int { rawValue }
+    var label: String {
+        switch self {
+        case .low:   return "Low"
+        case .medium: return "Med"
+        case .high:  return "High"
+        case .ultra: return "Ultra"
+        }
+    }
+}
+
 enum KtxFormat: String, CaseIterable, Identifiable {
     case etc1s       = "ETC1S"
     case uastc       = "UASTC"
@@ -68,7 +85,7 @@ struct PackConfig {
 
     var outputSize: OutputSize = .s1024
     var format: KtxFormat = .etc1s
-    var etc1sQuality: Int = 128        // 1–255
+    var etc1sQuality: ETC1SQuality = .medium
     var reconstructNormalB: Bool = false
 
     var outputURL: URL?

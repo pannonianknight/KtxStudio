@@ -105,18 +105,17 @@ struct ContentView: View {
                 Spacer()
             }
 
-            // ETC1S quality slider
+            // ETC1S quality picker
             if vm.config.format == .etc1s {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("ETC1S Quality").font(.caption).foregroundColor(.secondary)
-                        Spacer()
-                        Text("\(vm.config.etc1sQuality)").font(.caption.monospacedDigit())
+                HStack(spacing: 8) {
+                    Text("Quality").font(.caption).foregroundColor(.secondary)
+                    Picker("", selection: $vm.config.etc1sQuality) {
+                        ForEach(ETC1SQuality.allCases) { q in
+                            Text(q.label).tag(q)
+                        }
                     }
-                    Slider(value: Binding(
-                        get: { Double(vm.config.etc1sQuality) },
-                        set: { vm.config.etc1sQuality = Int($0) }
-                    ), in: 1...255, step: 1)
+                    .pickerStyle(.segmented)
+                    .frame(width: 220)
                 }
             }
 

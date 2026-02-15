@@ -118,7 +118,7 @@ struct ChannelSlotView: View {
                 provider.loadItem(forTypeIdentifier: type.identifier, options: nil) { item, _ in
                     guard let data = item as? Data,
                           let url = URL(dataRepresentation: data, relativeTo: nil) else { return }
-                    DispatchQueue.main.async {
+                    Task { @MainActor in
                         loadImage(from: url)
                     }
                 }
