@@ -28,17 +28,31 @@ enum ETC1SQuality: Int, CaseIterable, Identifiable {
 }
 
 enum KtxFormat: String, CaseIterable, Identifiable {
-    case etc1s       = "ETC1S"
-    case uastc       = "UASTC"
+    case etc1s        = "ETC1S"
+    case uastc        = "UASTC"
+    case astc4x4      = "ASTC 4×4"
+    case astc6x6      = "ASTC 6×6"
     case uncompressed = "Uncompressed"
 
     var id: String { rawValue }
 
+    // All encoded formats output KTX2 (toktx limitation)
+    var outputsKtx2: Bool {
+        switch self {
+        case .uncompressed: return false
+        default:            return true
+        }
+    }
+
+    var fileExtension: String { outputsKtx2 ? "ktx2" : "ktx" }
+
     var description: String {
         switch self {
-        case .etc1s:        return "Small — mobile optimized"
-        case .uastc:        return "High quality — larger file"
-        case .uncompressed: return "Raw RGBA8 — no compression"
+        case .etc1s:        return "KTX2 · ETC1S/Basis · ~200KB · mobile optimized"
+        case .uastc:        return "KTX2 · UASTC · ~1.3MB · high quality, IBL"
+        case .astc4x4:      return "KTX2 · ASTC 4×4 · ~1.3MB · 8bpp, best quality"
+        case .astc6x6:      return "KTX2 · ASTC 6×6 · ~600KB · 3.6bpp, balanced"
+        case .uncompressed: return "KTX1 · RGBA8 · ~5MB · maximum compatibility"
         }
     }
 }

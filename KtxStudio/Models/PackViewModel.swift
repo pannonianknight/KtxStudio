@@ -42,7 +42,7 @@ class PackViewModel: ObservableObject {
             let (mergedPNG, newWarnings) = try await processor.mergeChannels(config: config, tempDir: tempDir)
             warnings = newWarnings
 
-            statusMessage = "Encoding KTX2…"
+            statusMessage = "Encoding \(config.format.rawValue)…"
             let packer = try KtxPackService()
             try await packer.pack(inputPNG: mergedPNG, outputKTX: outputURL, config: config)
 
@@ -66,9 +66,10 @@ class PackViewModel: ObservableObject {
     // MARK: - Output picker
 
     func chooseOutput() {
+        let ext = config.format.fileExtension
         let panel = NSSavePanel()
-        panel.allowedContentTypes = [.init(filenameExtension: "ktx2")!]
-        panel.nameFieldStringValue = "packed"
+        panel.allowedContentTypes = [.init(filenameExtension: ext) ?? .data]
+        panel.nameFieldStringValue = "packed.\(ext)"
         panel.canCreateDirectories = true
         if panel.runModal() == .OK {
             config.outputURL = panel.url

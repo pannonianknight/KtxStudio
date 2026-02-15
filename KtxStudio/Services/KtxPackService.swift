@@ -42,6 +42,10 @@ actor KtxPackService {
             args += ["--encode", "etc1s", "--clevel", "2", "--qlevel", "\(config.etc1sQuality.rawValue)"]
         case .uastc:
             args += ["--encode", "uastc"]
+        case .astc4x4:
+            args += ["--encode", "astc", "--astc_blk_d", "4x4", "--astc_quality", "thorough"]
+        case .astc6x6:
+            args += ["--encode", "astc", "--astc_blk_d", "6x6", "--astc_quality", "thorough"]
         case .uncompressed:
             break
         }

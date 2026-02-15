@@ -119,10 +119,19 @@ struct ContentView: View {
                 }
             }
 
-            // Format description
-            Text(vm.config.format.description)
-                .font(.caption)
-                .foregroundColor(.secondary)
+            // Format description + output extension badge
+            HStack(spacing: 6) {
+                Text(vm.config.format.description)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Spacer()
+                Text(".\(vm.config.format.fileExtension)")
+                    .font(.caption.monospaced())
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.accentColor.opacity(0.15))
+                    .cornerRadius(4)
+            }
         }
     }
 
