@@ -6,7 +6,6 @@ enum RGBAChannel: String, CaseIterable, Identifiable {
     case g = "G"
     case b = "B"
     case a = "A"
-    case luminance = "Lum"
 
     var id: String { rawValue }
 }

@@ -31,7 +31,7 @@ struct ChannelSlotView: View {
                     Image(nsImage: img)
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 100, height: 100)
+                        .frame(width: 110, height: 110)
                         .clipped()
                         .cornerRadius(7)
                         .opacity(0.85)
@@ -67,7 +67,7 @@ struct ChannelSlotView: View {
                     }
                 }
             }
-            .frame(width: 100, height: 100)
+            .frame(width: 110, height: 110)
             .onDrop(of: allowedTypes, isTargeted: $isTargeted) { providers in
                 handleDrop(providers)
             }
@@ -75,18 +75,26 @@ struct ChannelSlotView: View {
                 openFilePicker()
             }
 
-            // Channel source picker (shown only when image loaded)
-            if !slot.isEmpty {
-                Picker("", selection: $slot.sourceChannel) {
-                    ForEach(RGBAChannel.allCases) { ch in
-                        Text(ch.rawValue).tag(ch)
+            // Bottom row: channel picker or fill value + size
+            HStack(spacing: 4) {
+                if !slot.isEmpty {
+                    // Which channel to extract
+                    Picker("", selection: $slot.sourceChannel) {
+                        ForEach(RGBAChannel.allCases) { ch in
+                            Text(ch.rawValue).tag(ch)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 100)
-            } else {
-                // Fill value when empty
-                HStack(spacing: 4) {
+                    .pickerStyle(.menu)
+                    .frame(width: 60)
+
+                    Spacer()
+
+                    if let size = slot.imageSize {
+                        Text("\(Int(size.width))×\(Int(size.height))")
+                            .font(.caption2)
+                            .foregroundColor(.secondary)
+                    }
+                } else {
                     Text("fill:")
                         .font(.caption2)
                         .foregroundColor(.secondary)
@@ -95,16 +103,11 @@ struct ChannelSlotView: View {
                         Text("1").tag(Float(1.0))
                     }
                     .pickerStyle(.segmented)
-                    .frame(width: 60)
+                    .frame(width: 54)
+                    Spacer()
                 }
             }
-
-            // Size indicator
-            if let size = slot.imageSize {
-                Text("\(Int(size.width))×\(Int(size.height))")
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
-            }
+            .frame(width: 110)
         }
     }
 
@@ -144,14 +147,8 @@ struct ChannelSlotView: View {
         }
         // Detect color space from PNG metadata
         slot.isLinear = detectLinear(url: url)
-        // Auto-pick channel: for JPEG/grayscale default to luminance
-        if let img = NSImage(contentsOf: url),
-           img.representations.first is NSBitmapImageRep {
-            let rep = img.representations.first as? NSBitmapImageRep
-            if rep?.samplesPerPixel == 1 {
-                slot.sourceChannel = .luminance
-            }
-        }
+        // Grayscale image — default to R (R=G=B anyway)
+        slot.sourceChannel = .r
     }
 
     private func detectLinear(url: URL) -> Bool {

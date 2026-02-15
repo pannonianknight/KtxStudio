@@ -176,11 +176,10 @@ actor ImageProcessor {
 
     private func magickChannelArg(_ channel: RGBAChannel) -> String {
         switch channel {
-        case .r:         return "Red"
-        case .g:         return "Green"
-        case .b:         return "Blue"
-        case .a:         return "Alpha"
-        case .luminance: return "Gray"
+        case .r: return "Red"
+        case .g: return "Green"
+        case .b: return "Blue"
+        case .a: return "Alpha"
         }
     }
 
